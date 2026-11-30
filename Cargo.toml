@@ -1,6 +1,6 @@
 [package]
 name = "wist-validate"
-version = "0.14.0" #@gxl:set(version)
+version = "0.15.0" #@gxl:set(version)
 edition = "2024"
 license = "Apache-2.0"
 authors = ["wist Dev Team"]
@@ -14,12 +14,12 @@ categories = ["development-tools", "config", "data-structures"]
 
 [dependencies]
 time = { version = "0.3", features = ["formatting", "parsing"] }
-wist-contracts = { version = "0.16" }
+wist-contracts = { version = "0.17" }
 # 本地联调：切 path（整条链一起切）
 #wist-contracts = { version = "0.12", path = "../wist-contracts" }
 
 # 跨进程 seam 报文（agent 面）。
-wist-api = { version = "0.15" }
+wist-api = { version = "0.16" }
 # 本地联调：切 path（整条链一起切）
 #wist-api = { version = "0.13", path = "../wist-api" }
 
@@ -35,7 +35,12 @@ path = "src/lib.rs"
 #
 # E0（`ActionPlanStep.args`）：contracts 0.13 / api 0.13.1 尚未发布，本轮启用。
 [patch.crates-io]
+# 2026-11-30：自定义采集目录（`WorkSpecSource.suffixes` / `LogsCapabilities.suffixes`）是
+# contracts 的追加内容 —— 联调期整条链走 path；发布顺序 contracts → api/metrics/validate →
+# agentd/gateway，全部上 crates.io 后把下面几行注回 registry。
 # 2026-11-22：contracts 0.14.0 / api 0.13.2 已上 crates.io，patch 保持注释；
-# 留着会让 CI 报 `patch location ... does not contain packages`（siblings 在 CI 上不存在）。
+# 2026-11-30：contracts **0.17.0** / api **0.16.0** 已发布，patch 切回 registry（保持注释，
+# 留着会让 CI 报 `patch location ... does not contain packages`，siblings 在 CI 上不存在）。
 # wist-contracts = { path = "../wist-contracts" }
 # wist-api = { path = "../wist-api" }
+
