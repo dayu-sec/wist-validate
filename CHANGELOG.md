@@ -3,6 +3,17 @@
 本文件记录 `wist-validate` 的所有重要变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)，
 版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.17.0] - 2026-12-17
+
+### 变更
+
+- 依赖 `wist-contracts` 0.19 / `wist-api` 0.19：采集来源 `InternalFlow` 改名
+  `WatchFlow`，校验器的方向白名单随之抬版。
+
+### 兼容性
+
+- 破坏性（0.x 次版本）：下游必须四个依赖一起抬。
+
 ## [0.16.0] - 2026-12-13
 
 ### 变更
