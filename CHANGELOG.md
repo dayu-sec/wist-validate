@@ -3,6 +3,12 @@
 本文件记录 `wist-validate` 的所有重要变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)，
 版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.18.0] - 2026-12-18
+
+### 变更
+
+- 依赖 `wist-contracts` / `wist-api` 0.19 → **0.20**（调查题面注册表与迁出通道契约）。
+
 ## [0.17.0] - 2026-12-17
 
 ### 变更
