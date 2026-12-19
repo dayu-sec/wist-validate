@@ -1,0 +1,5 @@
+{
+  "file_inputs": ["absolute-path", "glob"],
+  "content_kinds": ["Logs", "Metrics", "FlowRecords"],
+  "work_spec_schema_versions": ["v1", "v2"]
+}

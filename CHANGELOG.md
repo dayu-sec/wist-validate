@@ -3,6 +3,20 @@
 本文件记录 `wist-validate` 的所有重要变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)，
 版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.20.0] - 2026-12-19
+
+### 新增
+
+- **采集 seam 校验模块**（`collection`）：`validate_agent_status_report`、
+  `validate_logs_capabilities`、`validate_agent_local_work`、`validate_agent_local_collection`。
+  覆盖 D3 `content_kinds`、D5 `work_spec_schema_versions` 与 D10 多字段结果 / 逐目标闭集，
+  统一返回稳定错误码。
+
+### 变更
+
+- 网关状态上报入口改调 `wist_validate::collection::validate_agent_status_report`，
+  校验逻辑从 handler 内联收口到本仓。
+
 ## [0.19.0] - 2026-12-19
 
 ### 变更

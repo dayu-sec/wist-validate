@@ -8,8 +8,11 @@ use wist_contracts::action_result::{
     ActionOutputs, ActionResult, FinalStatus, StepRecord, StepStatus,
 };
 use wist_contracts::agent_state::AgentRuntimeState;
+use wist_contracts::capability_report::LogsCapabilities;
+use wist_contracts::local_work::AgentLocalCollection;
 use wist_validate::action_plan::validate_action_plan;
 use wist_validate::action_result::validate_action_result;
+use wist_validate::collection::{validate_agent_local_collection, validate_logs_capabilities};
 use wist_validate::gateway::{
     validate_action_plan_ack, validate_dispatch_action_plan, validate_report_action_result,
 };
@@ -81,6 +84,38 @@ fn action_result_invalid_fixture_fails() {
 
     let err = validate_action_result(&fixture).expect_err("invalid action result");
     assert_eq!(err.code, "missing_step_records");
+}
+
+#[test]
+fn collection_valid_fixtures_pass() {
+    let capabilities: LogsCapabilities = serde_json::from_str(&fixture_text(
+        "contracts/collection/valid/logs-capabilities.json",
+    ))
+    .expect("deserialize capabilities fixture");
+    validate_logs_capabilities(&capabilities).expect("valid logs capabilities");
+
+    let collection: AgentLocalCollection = serde_json::from_str(&fixture_text(
+        "contracts/collection/valid/local-collection.json",
+    ))
+    .expect("deserialize collection fixture");
+    validate_agent_local_collection(&collection).expect("valid local collection");
+}
+
+#[test]
+fn collection_invalid_fixtures_have_stable_codes() {
+    let capabilities: LogsCapabilities = serde_json::from_str(&fixture_text(
+        "contracts/collection/invalid/logs-capabilities-unknown-content-kind.json",
+    ))
+    .expect("deserialize capabilities fixture");
+    let err = validate_logs_capabilities(&capabilities).expect_err("invalid content kind");
+    assert_eq!(err.code, "invalid_content_kind");
+
+    let collection: AgentLocalCollection = serde_json::from_str(&fixture_text(
+        "contracts/collection/invalid/local-collection-unknown-result.json",
+    ))
+    .expect("deserialize collection fixture");
+    let err = validate_agent_local_collection(&collection).expect_err("invalid collection result");
+    assert_eq!(err.code, "invalid_collection_result");
 }
 
 #[test]

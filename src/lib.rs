@@ -2,6 +2,7 @@
 
 pub mod action_plan;
 pub mod action_result;
+pub mod collection;
 pub mod gateway;
 pub mod state;
 
