@@ -3,6 +3,13 @@
 本文件记录 `wist-validate` 的所有重要变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)，
 版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.21.0] - 2026-12-19
+
+### 变更
+
+- 依赖 `wist-contracts` 0.21 → **0.22**、`wist-api` 0.21 → **0.22**
+  （采集正交化 P1/P2 契约补强）。
+
 ## [0.20.0] - 2026-12-19
 
 ### 新增
