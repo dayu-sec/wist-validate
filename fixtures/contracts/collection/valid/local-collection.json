@@ -5,8 +5,6 @@
     { "kind": "truncated", "subject": "input", "detail": "line too long" }
   ],
   "observed_at": "2026-12-19T00:00:00Z",
-  "status": "degraded",
-  "detail": "1 target failed",
   "targets": [
     {
       "target_ref": "pg:127.0.0.1:5432",

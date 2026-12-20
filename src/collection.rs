@@ -8,7 +8,7 @@ use wist_api::status::AgentStatusReport;
 use wist_contracts::capability_report::LogsCapabilities;
 use wist_contracts::local_work::{
     AgentLocalCollection, AgentLocalWork, collection_prerequisites, collection_reason_kind,
-    collection_result, collection_status, collection_target_status,
+    collection_result, collection_target_status,
 };
 use wist_contracts::work::{WORK_SPEC_SCHEMA_VERSIONS, content_kind};
 
@@ -54,9 +54,6 @@ pub fn validate_agent_local_work(local_work: &AgentLocalWork) -> Result<(), Vali
 pub fn validate_agent_local_collection(
     collection: &AgentLocalCollection,
 ) -> Result<(), ValidationError> {
-    if !collection.status.trim().is_empty() && !collection_status::is_valid(&collection.status) {
-        return Err(ValidationError::new("invalid_collection_status"));
-    }
     if !collection.prerequisites.trim().is_empty()
         && !collection_prerequisites::is_valid(&collection.prerequisites)
     {
@@ -98,8 +95,6 @@ mod tests {
                 detail: String::new(),
             }],
             observed_at: "2026-12-19T00:00:00Z".to_string(),
-            status: collection_status::DEGRADED.to_string(),
-            detail: String::new(),
             targets: vec![AgentLocalCollectionTarget {
                 target_ref: "pg:127.0.0.1:5432".to_string(),
                 resource_ref: "pg".to_string(),
@@ -174,7 +169,7 @@ mod tests {
         );
 
         let mut capabilities = LogsCapabilities {
-            work_spec_schema_versions: vec!["v3".to_string()],
+            work_spec_schema_versions: vec!["v4".to_string()],
             ..LogsCapabilities::default()
         };
         assert_eq!(
@@ -192,9 +187,6 @@ mod tests {
     #[test]
     fn local_collection_closed_sets_and_targets_have_stable_codes() {
         let cases: Vec<CollectionCase> = vec![
-            ("invalid_collection_status", |c| {
-                c.status = "bogus".to_string()
-            }),
             ("invalid_collection_prerequisites", |c| {
                 c.prerequisites = "bogus".to_string()
             }),

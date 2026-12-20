@@ -3,6 +3,15 @@
 本文件记录 `wist-validate` 的所有重要变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)，
 版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.22.0] - 2026-12-20
+
+### 变更
+
+- 依赖 `wist-contracts` 0.22 → **0.23**、`wist-api` 0.22 → **0.23**。
+- 采集结果校验去掉旧 `collection_status` 分支；`AgentLocalCollection` 按多字段模型校验
+  （`prerequisites` / `result` / `reasons` / `targets`）。
+- 更新采集契约 fixture（`local-collection.json` 去旧 `status` / `detail` 字段）。
+
 ## [0.21.0] - 2026-12-19
 
 ### 变更
