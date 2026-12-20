@@ -3,6 +3,17 @@
 本文件记录 `wist-validate` 的所有重要变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)，
 版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.23.0] - 2026-12-20
+
+### 变更
+
+- 依赖 `wist-contracts` 0.23 → **0.24**、`wist-api` 0.23 → **0.24**（Windows Sysmon 流记录
+  `wist.sysmon_flow/v1` 与 `SysmonFlow` 来源 kind）。本 crate 无代码改动。
+
+### 兼容性
+
+- **破坏性**（0.x 次版本）：消费方需同步升级 `wist-contracts` 0.24 / `wist-api` 0.24。
+
 ## [0.22.0] - 2026-12-20
 
 ### 变更
